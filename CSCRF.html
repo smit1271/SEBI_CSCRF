@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEBI CSCRF Categorisation</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f6f9;
+}
+
+header {
+    background: #1e293b;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.container {
+    display: flex;
+}
+
+.sidebar {
+    width: 250px;
+    background: #111827;
+    min-height: 100vh;
+    padding-top: 20px;
+}
+
+.sidebar button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background: none;
+    color: white;
+    text-align: left;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.sidebar button:hover {
+    background: #374151;
+}
+
+.content {
+    flex: 1;
+    padding: 30px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.05);
+}
+
+h2 {
+    margin-top: 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+table th, table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+}
+
+table th {
+    background: #f1f5f9;
+}
+
+.hidden {
+    display: none;
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    background: #22c55e;
+    color: white;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.exempt {
+    background: #ef4444;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+SEBI CSCRF Categorisation Dashboard
+</header>
+
+<div class="container">
+
+<div class="sidebar">
+<button onclick="showSection('stock')">Stock Brokers</button>
+<button onclick="showSection('dp')">Depository Participants</button>
+<button onclick="showSection('ia')">Investment Advisers</button>
+<button onclick="showSection('ra')">Research Analysts</button>
+<button onclick="showSection('portfolio')">Portfolio Managers</button>
+<button onclick="showSection('aif')">AIF / VCF</button>
+<button onclick="showSection('mb')">Merchant Bankers</button>
+</div>
+
+<div class="content">
+
+<!-- Stock Brokers -->
+<div id="stock" class="card section">
+<h2>Stock Brokers</h2>
+<p><span class="badge">Categorised by Clients & Trading Volume</span></p>
+
+<table>
+<tr>
+<th>Category</th>
+<th>Clients</th>
+<th>Trading Volume (Crores)</th>
+</tr>
+<tr>
+<td>Qualified</td>
+<td>More than 10 Lakhs</td>
+<td>More than 10,00,000</td>
+</tr>
+<tr>
+<td>Mid-size</td>
+<td>1 Lakh - 10 Lakhs</td>
+<td>1,00,000 - 10,00,000</td>
+</tr>
+<tr>
+<td>Small-size</td>
+<td>10,000 - 1 Lakh</td>
+<td>10,000 - 1,00,000</td>
+</tr>
+<tr>
+<td>Self-Certification</td>
+<td>1,000 - 10,000</td>
+<td>1,000 - 10,000</td>
+</tr>
+</table>
+
+<p class="badge exempt">Exempt if less than 1000 clients AND less than 1000 crores volume</p>
+</div>
+
+<!-- DP -->
+<div id="dp" class="card section hidden">
+<h2>Depository Participants (DP)</h2>
+<p>If DP is also Stock Broker → Categorised as Stock Broker</p>
+<p>Other DPs → <strong>Qualified RE</strong></p>
+<p class="badge exempt">Exempt from M-SOC if clients less than 100</p>
+</div>
+
+<!-- IA -->
+<div id="ia" class="card section hidden">
+<h2>Investment Advisers</h2>
+<p>Only IA registered → <strong>Exempt from CSCRF</strong></p>
+<p>If registered in other SEBI category → Highest category applies</p>
+</div>
+
+<!-- RA -->
+<div id="ra" class="card section hidden">
+<h2>Research Analysts</h2>
+<p>Only RA registered → <strong>Exempt</strong></p>
+<p>If registered in other category → Highest category applies</p>
+</div>
+
+<!-- Portfolio -->
+<div id="portfolio" class="card section hidden">
+<h2>Portfolio Managers</h2>
+
+<table>
+<tr>
+<th>Category</th>
+<th>AUM</th>
+</tr>
+<tr>
+<td>Mid-size</td>
+<td>Above ₹3000 Crores</td>
+</tr>
+<tr>
+<td>Small-size</td>
+<td>₹3000 Crores and below</td>
+</tr>
+</table>
+
+<p class="badge exempt">Self-certification + less than 100 clients → No M-SOC</p>
+</div>
+
+<!-- AIF -->
+<div id="aif" class="card section hidden">
+<h2>AIF / VCF (Manager Level)</h2>
+
+<table>
+<tr>
+<th>Category</th>
+<th>Total Corpus</th>
+</tr>
+<tr>
+<td>Mid-size</td>
+<td>₹10,000 Crores and above</td>
+</tr>
+<tr>
+<td>Small-size</td>
+<td>₹3,000 - 10,000 Crores</td>
+</tr>
+<tr>
+<td>Self-certification</td>
+<td>₹3,000 Crores and below</td>
+</tr>
+</table>
+
+<p class="badge exempt">Self-certification + less than 100 clients → No M-SOC</p>
+</div>
+
+<!-- Merchant Banker -->
+<div id="mb" class="card section hidden">
+<h2>Merchant Bankers</h2>
+
+<p><strong>Mid-size RE:</strong> Handling IPOs, FPOs, SME IPOs, Buyback, Delisting, Open Offers</p>
+<p><strong>Small-size RE:</strong> All other Merchant Bankers</p>
+
+</div>
+
+</div>
+</div>
+
+<script>
+function showSection(id) {
+    var sections = document.querySelectorAll('.section');
+    sections.forEach(function(section) {
+        section.classList.add('hidden');
+    });
+    document.getElementById(id).classList.remove('hidden');
+}
+</script>
+
+</body>
+</html>
